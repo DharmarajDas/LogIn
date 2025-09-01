@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Animated Login & Signup Form</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <section>
+    <!-- Sign In Box -->
+    <div class="signin active">
+      <div class="content">
+        <h2>Sign In</h2>
+        <div class="form">
+          <div class="inputBox">
+            <input type="text" required>
+            <i>Username</i>
+          </div>
+          <div class="inputBox">
+            <input type="password" required>
+            <i>Password</i>
+          </div>
+          <div class="links">
+            <a href="#">Forgot Password</a>
+            <a href="#" id="signup-link">Signup</a>
+          </div>
+          <div class="inputBox">
+            <input type="submit" value="Login">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sign Up Box -->
+    <div class="signin signup">
+      <div class="content">
+        <h2>Sign Up</h2>
+        <div class="form">
+          <div class="inputBox">
+            <input type="text" required>
+            <i>Username</i>
+          </div>
+          <div class="inputBox">
+            <input type="email" required>
+            <i>Email</i>
+          </div>
+          <div class="inputBox">
+            <input type="password" required>
+            <i>Password</i>
+          </div>
+          <div class="inputBox">
+            <input type="password" required>
+            <i>Confirm Password</i>
+          </div>
+          <div class="links">
+            <a href="#" id="signin-link">Already have an account?</a>
+          </div>
+          <div class="inputBox">
+            <input type="submit" value="Register">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const signinBox = document.querySelector('.signin.active');
+    const signupBox = document.querySelector('.signin.signup');
+    const signupLink = document.getElementById('signup-link');
+    const signinLink = document.getElementById('signin-link');
+
+    signupLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      signinBox.classList.remove('active');
+      signupBox.classList.add('active');
+    });
+
+    signinLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      signupBox.classList.remove('active');
+      signinBox.classList.add('active');
+    });
+  </script>
+</body>
+
+</html>
